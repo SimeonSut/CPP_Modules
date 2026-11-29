@@ -14,7 +14,22 @@
 
 int main(int argc, char **argv)
 {
-    if (argc != 2)
-        return 1;
-    return 0;
+	if (argc != 2)
+		return 1;
+	std::string	input(argv[1]);
+
+	RPN	Calculator;
+	try
+	{
+		RPN.takeInput(input);
+	}
+	catch( std::invalid_argument & e )
+	{
+		std::cout << e.what() << std::endl;
+		return 1;
+	}
+	Calculator.calculate();
+	return 0;
 }
+
+//after one number, each additional number imply one following operation sign
