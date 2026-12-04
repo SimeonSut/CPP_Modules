@@ -16,19 +16,19 @@ int main(int argc, char **argv)
 {
 	if (argc != 2)
 		return 1;
+	RPN			rpn;
 	std::string	input(argv[1]);
 
-	RPN	Calculator;
 	try
 	{
-		RPN.takeInput(input);
+		rpn.takeInput(input);
+		std::cout << rpn.calculate() << std::endl;
 	}
 	catch( std::invalid_argument & e )
 	{
-		std::cout << e.what() << std::endl;
+		std::cerr << e.what() << std::endl;
 		return 1;
 	}
-	Calculator.calculate();
 	return 0;
 }
 

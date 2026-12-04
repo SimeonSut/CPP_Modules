@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 02:34:52 by marvin            #+#    #+#             */
-/*   Updated: 2026/11/30 16:54:25 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:09:20 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <iostream>
 # include <string>
 # include <list>
+# include <limits.h>
 
 class RPN
 {
@@ -28,15 +29,15 @@ class RPN
 
 		RPN &	operator=( RPN const & src );
 
-		void	takeInput( std::string const & input );
-		int		calculate( std::list<char>::iterator & current, int recursed );
+		std::list<char> const & getList() const;
+
+		void			takeInput( std::string const & input );
+		long long		calculate();
 
 	private:
 
 		std::list<char>	rpn_list;
 
 };
-
-std::ostream &			operator<<( std::ostream & o, RPN const & i );
 
 #endif /* ************************************************************* RPN_H */
