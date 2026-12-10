@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:02 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/08 18:33:30 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:17:03 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,10 @@
 # include <iostream>
 # include <string>
 # include <cctype>
+# include <cstdlib>
 # include <vector>
 # include <deque>
+# include <cmath>
 
 class PmergeMe
 {
@@ -31,7 +33,9 @@ class PmergeMe
 		PmergeMe( PmergeMe const & src );
 		~PmergeMe();
 
-		PmergeMe &		operator=( PmergeMe const & rhs );
+//		PmergeMe &		operator=( PmergeMe const & rhs );
+
+		void	Merge_Insertion_Sorting();
 
 		std::vector<int> const & get_v() const;
 		std::deque<int>	const & get_d() const;
@@ -40,9 +44,15 @@ class PmergeMe
 
 	private:
 
-		static std::string	_IntMax;
+		void	Pairing(std::vector< std::pair<int, int> > & paired);
+		void	Order_Pair(std::pair<int, int> & input);
+		void	Merge_Sort(std::vector< std::pair<int, int> > & paired, int block_value);
+		void	Swap_Blocks(std::vector< std::pair<int, int> > & paired, int block_value, int first, int second);
+
 		std::vector<int>	_v;
 		std::deque<int>		_d;
+
+		static std::string	_IntMax;
 
 };
 

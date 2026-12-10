@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:20:03 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/08 16:46:43 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:34:00 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ int	main(int argc, char **argv)
 	}
 	if (result == 0)
 	{
-		;
+		PmergeMe	algo(argv);
+		algo.Merge_Insertion_Sorting();
 	}
 	return result;
 }
