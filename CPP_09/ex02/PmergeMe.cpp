@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/10 22:17:09 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/11 21:36:04 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PmergeMe.hpp"
 
 std::string	PmergeMe::_IntMax = "2147483647";
+static void	print_result(std::vector<int> & _v);
 
 /*
 ** ------------------------------- CONSTRUCTOR --------------------------------
@@ -23,7 +24,7 @@ PmergeMe::PmergeMe()
 
 PmergeMe::PmergeMe( char **argv )
 {
-	for (int value = 0, i = 1; argv[i]; i++)
+	for (int value, i = 1; argv[i]; i++)
 	{
 		value = atoi(argv[i]);
 		_v.push_back(value);
@@ -66,56 +67,35 @@ std::ostream &			operator<<( std::ostream & o, PmergeMe const & i )
 
 void	PmergeMe::Merge_Insertion_Sorting()
 {
-	std::vector<std::pair<int, int> >	paired;
-
-	Pairing(paired);
-	Merge_Sort(paired, 1);
-	for (int i = 0; i < static_cast<int>(paired.size()); i++)
+	if (_v.size() % 2 > 0)
 	{
-		std::cout << "first at index " << i << " is " << paired[i].first << std::endl;
-		std::cout << "second at index " << i << " is " << paired[i].second << std::endl;
+		uneven_value.first = true;
+		uneven_value.second = _v.back();
+		_v.pop_back();
+		_d.pop_back();
 	}
+	print_result(_v);
+	Merge_sort(1);
 }
 
-void	PmergeMe::Pairing(std::vector< std::pair<int, int> > & paired)
+void PmergeMe::Merge_sort(unsigned int block_len)
 {
-	std::pair<int, int>	input;
+	std::vector<int>::iterator start = _v.begin();
+	std::vector<int>::iterator first_block;
+	std::vector<int>::iterator second_block;
 
-	while (_v.size() > 1)
+	if (block_len > _v.size())
+		return ;
+	for (unsigned int i = 0; i < _v.size(); i += block_len * 2)
 	{
-		input.first = _v.back();
-		_v.pop_back();
-		input.second = _v.back();
-		_v.pop_back();
-		Order_Pair(input);
-		paired.push_back(input);
+		first_block = start + block_len - 1;
+		second_block = first_block + block_len;
+		if (*first_block > *second_block)
+			std::swap_ranges(first_block, second_block, second_block);
+		start += block_len * 2;
 	}
-}
-
-void	PmergeMe::Order_Pair(std::pair<int, int> & input)
-{
-	int tmp;
-
-	if (input.first > input.second)
-	{
-		tmp = input.first;
-		input.first = input.second;
-		input.second = tmp;
-	}
-};
-
-void PmergeMe::Merge_Sort(std::vector< std::pair<int, int> > & paired, int block_value)
-{
-	int	sort_block = static_cast<int>(pow(2, block_value));
-
-	if (sort_block > static_cast<int>(paired.size()) / 2)
-		return;
-	for (int i = 0; i < static_cast<int>(paired.size()); i++)
-	{
-		if (paired[i].second > paired[i + block_value].second)
-			Swap_Blocks(paired, block_value, i, i + block_value);
-	}
-	Merge_Sort(paired, ++block_value);
+	print_result(_v);
+	Merge_sort(block_len * 2);
 }
 
 bool PmergeMe::isValid(char *str)
@@ -130,9 +110,9 @@ bool PmergeMe::isValid(char *str)
 	return true;
 }
 
-void	PmergeMe::Swap_Blocks(std::vector< std::pair<int, int> > & paired, int block_value, int first, int second)
+void	PmergeMe::Swap_blocks(std::vector<int> & paired, int first, int second)
 {
-	for (int i = 0; i < block_value; i++)
+	for (int i = 0; i < (second - first); i++)
 		std::swap(paired[first + i], paired[second + i]);
 }
 
@@ -151,3 +131,14 @@ std::deque<int> const & PmergeMe::get_d() const
 }
 
 /* ************************************************************************** */
+
+static void	print_result(std::vector<int> & _v)
+{
+	for (unsigned int i = 0; i + 1 < _v.size(); i++)
+	{
+		std::cout << "[" << _v[i] << " ";
+		i++;
+		std::cout << _v[i] << "]" << " ";
+	}
+	std::cout << std::endl;
+}

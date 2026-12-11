@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:02 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/10 22:17:03 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/11 21:35:58 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,13 +44,13 @@ class PmergeMe
 
 	private:
 
-		void	Pairing(std::vector< std::pair<int, int> > & paired);
-		void	Order_Pair(std::pair<int, int> & input);
-		void	Merge_Sort(std::vector< std::pair<int, int> > & paired, int block_value);
-		void	Swap_Blocks(std::vector< std::pair<int, int> > & paired, int block_value, int first, int second);
+		void	Merge_sort(unsigned int block_len);
+		void	Swap_blocks(std::vector<int> & paired, int first, int second);
 
-		std::vector<int>	_v;
-		std::deque<int>		_d;
+		std::vector<int>		_v;
+		std::deque<int>			_d;
+
+		std::pair<bool, int>	uneven_value;
 
 		static std::string	_IntMax;
 
