@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:02 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/11 21:35:58 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:45:12 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ class PmergeMe
 	private:
 
 		void	Merge_sort(unsigned int block_len);
-		void	Swap_blocks(std::vector<int> & paired, int first, int second);
+		void	Swap_blocks(std::vector<int>::iterator first, std::vector<int>::iterator second, unsigned int block_len);
 
 		std::vector<int>		_v;
 		std::deque<int>			_d;

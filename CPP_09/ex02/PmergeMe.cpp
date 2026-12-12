@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/11 21:36:04 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:08:11 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,22 +80,22 @@ void	PmergeMe::Merge_Insertion_Sorting()
 
 void PmergeMe::Merge_sort(unsigned int block_len)
 {
-	std::vector<int>::iterator start = _v.begin();
-	std::vector<int>::iterator first_block;
-	std::vector<int>::iterator second_block;
+	if (block_len > _v.size() / 2)
+		return;
 
-	if (block_len > _v.size())
-		return ;
-	for (unsigned int i = 0; i < _v.size(); i += block_len * 2)
+	std::vector<int>::iterator	left = _v.begin() + block_len - 1;
+	std::vector<int>::iterator	right = _v.begin() + 2 * block_len;
+
+	if (block_len == 0)
+		right++;
+	for (int i = 0; left < _v.end(); i++)
 	{
-		first_block = start + block_len - 1;
-		second_block = first_block + block_len;
-		if (*first_block > *second_block)
-			std::swap_ranges(first_block, second_block, second_block);
-		start += block_len * 2;
+		if (*left > *right)
+			Swap_blocks(left, right, block_len);
+		left += 2 * block_len;
+		right += 2 * block_len;
 	}
 	print_result(_v);
-	Merge_sort(block_len * 2);
 }
 
 bool PmergeMe::isValid(char *str)
@@ -110,10 +110,21 @@ bool PmergeMe::isValid(char *str)
 	return true;
 }
 
-void	PmergeMe::Swap_blocks(std::vector<int> & paired, int first, int second)
+void	PmergeMe::Swap_blocks(std::vector<int>::iterator first, std::vector<int>::iterator second, unsigned int block_len)
 {
-	for (int i = 0; i < (second - first); i++)
-		std::swap(paired[first + i], paired[second + i]);
+	first -= block_len;
+	second -= block_len;
+	std::vector<int>::iterator	mark = second;
+	int	tmp;
+
+	while (first != mark)
+	{
+		tmp = *second;
+		*second = *first;
+		*first = tmp;
+		first++;
+		second++;
+	}
 }
 
 /*
