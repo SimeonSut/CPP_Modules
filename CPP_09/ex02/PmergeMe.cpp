@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/12 19:54:16 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:06:01 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void	PmergeMe::Merge_Insertion_Sorting()
 	Merge_sort(1);
 }
 
-void PmergeMe::Merge_sort(unsigned int block_len)
+void	PmergeMe::Merge_sort(unsigned int block_len)
 {
 	if (block_len > _v.size() / 2)
 		return;
@@ -99,12 +99,13 @@ void PmergeMe::Merge_sort(unsigned int block_len)
 	Merge_sort(block_len * 2);
 }
 
-bool PmergeMe::isValid(char *str)
+bool	PmergeMe::isValid(char *str)
 {
 	for (int i = 0; str[i]; i++)
 	{
 		if (i > INT_MAX_CHAR_LEN || std::isdigit(str[i]) == 0)
 			return false;
+
 		if (i == INT_MAX_CHAR_LEN && _IntMax.compare(str) < 0)
 			return false;
 	}
@@ -125,16 +126,39 @@ void	PmergeMe::Swap_blocks(std::vector<int>::iterator first, std::vector<int>::i
 	}
 }
 
+long long	PmergeMe::jacobsthal(unsigned int N)
+{
+	if (N < jacobsthalSuite.size())
+		return jacobsthalSuite[N];
+
+	for (unsigned int i = jacobsthalSuite.size(); i < N; i++)
+		jacobsthal(i);
+
+	switch(N)
+	{
+		case 0:
+			jacobsthalSuite.push_back(N);
+			break;
+		case 1:
+			jacobsthalSuite.push_back(N);
+			break;
+		default:
+			jacobsthalSuite.push_back((jacobsthalSuite[N - 1] + 2 * jacobsthalSuite[N - 2]));
+			break;
+	}
+	return jacobsthalSuite[N];
+}
+
 /*
 ** --------------------------------- ACCESSOR ---------------------------------
 */
 
-std::vector<int> const & PmergeMe::get_v() const
+std::vector<int> const &	PmergeMe::get_v() const
 {
 	return _v;
 }
 
-std::deque<int> const & PmergeMe::get_d() const
+std::deque<int> const &	PmergeMe::get_d() const
 {
 	return _d;
 }

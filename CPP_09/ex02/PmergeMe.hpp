@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:02 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/12 19:42:20 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:10:09 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,13 +44,15 @@ class PmergeMe
 
 	private:
 
-		void	Merge_sort(unsigned int block_len);
-		void	Swap_blocks(std::vector<int>::iterator first, std::vector<int>::iterator second, unsigned int block_len);
+		void			Merge_sort(unsigned int block_len);
+		void			Swap_blocks(std::vector<int>::iterator first, std::vector<int>::iterator second, unsigned int block_len);
+		long long		jacobsthal(unsigned int N);
 
 		std::vector<int>		_v;
 		std::deque<int>			_d;
 
-		std::pair<bool, int>	uneven_value;
+		std::pair<bool, int>		uneven_value;
+		std::vector<long long>		jacobsthalSuite;
 
 		static std::string	_IntMax;
 
