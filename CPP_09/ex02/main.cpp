@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:20:03 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/15 21:09:58 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:52:03 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,12 @@ int	main(int argc, char **argv)
 	{
 		PmergeMe	algo(argv);
 		algo.Merge_Insertion_Sorting();
+		std::cout << "the comparison is : " << algo.comparison_limit(11) << std::endl;
+		std::cout << "worst case count for " << 1 << " is " << algo.worst_case_count(1) << std::endl;
+		std::cout << "worst case count for " << 3 << " is " << algo.worst_case_count(3) << std::endl;
+		std::cout << "worst case count for " << 5 << " is " << algo.worst_case_count(5) << std::endl;
+		std::cout << "worst case count for " << 11 << " is " << algo.worst_case_count(11) << std::endl;
+		std::cout << "worst case count for " << 21 << " is " << algo.worst_case_count(21) << std::endl;
 	}
 	return result;
 }

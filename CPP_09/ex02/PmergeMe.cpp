@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/15 21:06:01 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:50:58 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -147,6 +147,23 @@ long long	PmergeMe::jacobsthal(unsigned int N)
 			break;
 	}
 	return jacobsthalSuite[N];
+}
+
+int	PmergeMe::comparison_limit(int N)
+{
+	int result = 0;
+
+	for (int k = 1; k <= N; k++)
+	{
+		double value = (0.75) * k;
+		result += static_cast<int>(ceil(log2(value)));
+	}
+	return result;
+}
+
+int PmergeMe::worst_case_count(int N)
+{
+	return static_cast<int>(log2(N)) + 1;
 }
 
 /*

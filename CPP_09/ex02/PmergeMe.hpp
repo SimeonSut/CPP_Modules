@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:02 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/15 21:10:09 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:34:35 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ class PmergeMe
 
 		std::vector<int> const & get_v() const;
 		std::deque<int>	const & get_d() const;
+		int	comparison_limit(int N);
+		int worst_case_count(int N);
 
 		static bool isValid(char *str);
 
