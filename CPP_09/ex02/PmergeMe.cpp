@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/16 23:50:58 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/20 01:34:47 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,24 +15,31 @@
 std::string	PmergeMe::_IntMax = "2147483647";
 static void	print_result(std::vector<int> & _v);
 
+static void print(const char *name, const std::vector<int> & v);
+static void Test_Fill(const std::vector<int> & v, const std::vector<int> & main, const std::vector<int> & pend, const std::vector<int> & non_part, uint block_len);
+
 /*
 ** ------------------------------- CONSTRUCTOR --------------------------------
 */
 
-PmergeMe::PmergeMe()
+PmergeMe::PmergeMe() : comparisons(0)
 {}
 
-PmergeMe::PmergeMe( char **argv )
+PmergeMe::PmergeMe( char **argv ) : comparisons(0)
 {
-	for (int value, i = 1; argv[i]; i++)
+	int i = 1;
+
+	for (int value; argv[i]; i++)
 	{
 		value = atoi(argv[i]);
 		_v.push_back(value);
 		_d.push_back(value);
 	}
+
+	_v.reserve(i - 1);
 }
 
-PmergeMe::PmergeMe( const PmergeMe & src ) : _v(src.get_v()), _d(src.get_d())
+PmergeMe::PmergeMe( const PmergeMe & src ) : comparisons(0), _v(src.get_v()), _d(src.get_d())
 {}
 
 /*
@@ -76,10 +83,10 @@ void	PmergeMe::Merge_Insertion_Sorting()
 	}
 	print_result(_v);
 	std::cout << "MERGE SORT BEGIN" << std::endl;
-	Merge_sort(1);
+	Merge_part(1);
 }
 
-void	PmergeMe::Merge_sort(unsigned int block_len)
+void	PmergeMe::Merge_part(uint block_len)
 {
 	if (block_len > _v.size() / 2)
 		return;
@@ -89,6 +96,7 @@ void	PmergeMe::Merge_sort(unsigned int block_len)
 
 	for (int i = 0; right < _v.end(); i++)
 	{
+		comparisons++;
 		if (*left > *right)
 			Swap_blocks(left, right, block_len);
 		left += 2 * block_len;
@@ -96,7 +104,49 @@ void	PmergeMe::Merge_sort(unsigned int block_len)
 		print_result(_v);
 	}
 	std::cout << "RECURSION" << std::endl;
-	Merge_sort(block_len * 2);
+	Merge_part(block_len * 2);	
+	Insertion_part(block_len);
+}
+
+void	PmergeMe::Insertion_part(uint block_len)
+{
+	std::vector<int> main;
+	std::vector<int> pend;
+	std::vector<int> non_part;
+
+	Fill_main_and_pend(main, pend, non_part, block_len);
+}
+
+void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pend, std::vector<int> & non_part, uint block_len)
+{
+	std::vector<int>::iterator current = _v.begin();
+
+	for (uint i = 0; i <= block_len * 2 - 1; i++)// Push B1 then A1 into main
+	{
+		main.push_back(*current);
+		current++;
+	}
+	while (_v.end() - current >= block_len)
+	{
+		for (uint i = 0; i < block_len; i++)// Push Bx into pend
+		{
+			pend.push_back(*current);
+			current++;
+		}
+		if (_v.end() - current < block_len)
+			break;
+		for (uint i = 0; i < block_len; i++)// Push Ax into main
+		{
+			main.push_back(*current);
+			current++;
+		}
+	}
+	while (current != _v.end())// Push the unsued part into non_part
+	{
+		non_part.push_back(*current);
+		current++;
+	}
+	Test_Fill(_v, main, pend, non_part, block_len);
 }
 
 bool	PmergeMe::isValid(char *str)
@@ -112,11 +162,11 @@ bool	PmergeMe::isValid(char *str)
 	return true;
 }
 
-void	PmergeMe::Swap_blocks(std::vector<int>::iterator first, std::vector<int>::iterator second, unsigned int block_len)
+void	PmergeMe::Swap_blocks(std::vector<int>::iterator first, std::vector<int>::iterator second, uint block_len)
 {
 	int tmp;
 
-	for (unsigned int i = 0; i < block_len; i++)
+	for (uint i = 0; i < block_len; i++)
 	{
 		tmp = *first;
 		*first = *second;
@@ -126,12 +176,13 @@ void	PmergeMe::Swap_blocks(std::vector<int>::iterator first, std::vector<int>::i
 	}
 }
 
-long long	PmergeMe::jacobsthal(unsigned int N)
+
+long long	PmergeMe::jacobsthal(uint N)
 {
 	if (N < jacobsthalSuite.size())
 		return jacobsthalSuite[N];
 
-	for (unsigned int i = jacobsthalSuite.size(); i < N; i++)
+	for (uint i = jacobsthalSuite.size(); i < N; i++)
 		jacobsthal(i);
 
 	switch(N)
@@ -163,7 +214,7 @@ int	PmergeMe::comparison_limit(int N)
 
 int PmergeMe::worst_case_count(int N)
 {
-	return static_cast<int>(log2(N)) + 1;
+	return static_cast<int>(floor(log2(N)) + 1);
 }
 
 /*
@@ -184,11 +235,31 @@ std::deque<int> const &	PmergeMe::get_d() const
 
 static void	print_result(std::vector<int> & _v)
 {
-	for (unsigned int i = 0; i + 1 < _v.size(); i++)
+	for (uint i = 0; i + 1 < _v.size(); i++)
 	{
 		std::cout << "[" << _v[i] << " ";
 		i++;
 		std::cout << _v[i] << "]" << " ";
 	}
 	std::cout << std::endl;
+}
+
+//---------------------------------
+
+static void print(const char *name, const std::vector<int> & v)
+{
+    std::cout << name << ": ";
+    for (size_t i = 0; i < v.size(); i++)
+        std::cout << v[i] << " ";
+    std::cout << std::endl;
+}
+
+static void Test_Fill(const std::vector<int> & v, const std::vector<int> & main,
+                      const std::vector<int> & pend, const std::vector<int> & non_part, uint block_len)
+{
+    std::cout << "--- block_len = " << block_len << " ---" << std::endl;
+    print("_v      ", v);
+    print("main    ", main);
+    print("pend    ", pend);
+    print("non_part", non_part);
 }

@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:02 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/16 23:34:35 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/20 00:29:38 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,12 +43,17 @@ class PmergeMe
 		int worst_case_count(int N);
 
 		static bool isValid(char *str);
+		int	comparisons;
 
 	private:
 
-		void			Merge_sort(unsigned int block_len);
-		void			Swap_blocks(std::vector<int>::iterator first, std::vector<int>::iterator second, unsigned int block_len);
-		long long		jacobsthal(unsigned int N);
+		void			Merge_part(uint block_len);
+		void			Insertion_part(uint block_len);
+		void			Swap_blocks(std::vector<int>::iterator first, std::vector<int>::iterator second, uint block_len);
+		void			Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pend, std::vector<int> & non_part, uint block_len);
+		long long		jacobsthal(uint N);
+
+		//int						elements_to_sort;
 
 		std::vector<int>		_v;
 		std::deque<int>			_d;
