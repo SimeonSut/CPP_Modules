@@ -6,11 +6,30 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/21 03:46:11 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/21 22:11:29 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PmergeMe.hpp"
+
+static void	print_vec(const std::string & name, const std::vector<int> & v)
+{
+	std::cout << name << " [" << v.size() << "]: ";
+	for (std::vector<int>::size_type i = 0; i < v.size(); ++i)
+	{
+		std::cout << v[i];
+		if (i + 1 < v.size())
+			std::cout << " ";
+	}
+	std::cout << std::endl;
+}
+
+static void	print_main_pend(const std::vector<int> & main, const std::vector<int> & pend)
+{
+	print_vec("main", main);
+	print_vec("pend", pend);
+	std::cout << "----" << std::endl;
+}
 
 std::string	PmergeMe::_IntMax = "2147483647";
 static void	print_result(std::vector<int> & _v);
@@ -116,46 +135,51 @@ void	PmergeMe::Insertion_part(uint block_len)
 	std::vector<int> non_part;
 	std::vector<std::pair<int, int> > pairs;
 
+	std::cout << "CREATION OF MAIN AND PEND" << std::endl;
 	Fill_main_and_pend(main, pend, non_part, block_len);
-	for (pair_index = 2; pair_index < main.size(); pair_index++)
+	for (uint pair_index = 2; pair_index < main.size(); pair_index++)
 	{
-		std::pair<int, int>	ax_bx = {pair_index, pair_index - 2};
+		std::pair<int, int>	ax_bx(pair_index, pair_index - 2);
 		pairs.push_back(ax_bx);
 	}
-	for (int i = 0, start = 0; pend.size() > 0)
-	{
-		start = get_insertion_start();
-		Binary_insertion(main, pend);
-	}
+	std::cout << "BINARY INSERTION" << std::endl;
+	if (pend.empty() == false)
+		Binary_insertion(main, pend, pairs, block_len);// DONT FORGET TO UPDATE PAIRS
 }
 
-void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<int> & pairs, uint block_len)
+void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<std::pair<int, int> > & pairs, uint block_len)
 {
-	int	insert = get_insertion_start(main);
-	int current;
+	int	currjacob = 3;
+	int	pend_i = jacobsthal(currjacob) - 2;//targets B3 at the beginning
+	int main_i = pairs[pend_i].first;
+	int	shift = main_i / block_len;
 
-	if (insert > pend.size())
-		insert = pend.size();
-	insert--;
-	current = pairs[insert].first;//takes the orresponding ax to bxi / 2;
-	for (int shift = current / 2; shift >= 1; shift /= 2)
+	std::cout << pend_i << std::endl;
+	std::cout << main_i << std::endl;
+	while (shift > 0)
 	{
-		if (main[current] >= pend[insert])
-			current -= shift;
+		if (main[main_i] > pend[pend_i])
+		{
+			std::cout << "2" << std::endl;
+			main_i -= shift;//move back one half
+			std::cout << "2" << std::endl;
+		}
+		else if (main[main_i] < pend[pend_i])
+		{
+			std::cout << "3" << std::endl;
+			main_i += shift;//move forward one half
+			std::cout << "3" << std::endl;
+		}
 		else
-			current += shift;
+		{
+			std::cout << "4" << std::endl;
+			break;
+			std::cout << "4" << std::endl;
+		}
+		shift /= 2;
 	}
-	main.insert(main.begin() + current);
-}
-
-int		PmergeMe::get_insertion_start(std::vector<int> & main)//gets the index from which to start insertion backwards
-{
-	int current_len = main.size();
-	int	i = 0;
-
-	while (current_len > jacobsthalSuite[i])
-		i++;
-	return (jacobsthalSuite[i] - current_len);
+	main.insert(main.begin() + main_i, pend.begin() + pend_i - block_len, pend.begin() + pend_i);//insert right behind
+	print_main_pend(main, pend);
 }
 
 void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pend, std::vector<int> & non_part, uint block_len)
@@ -237,15 +261,6 @@ void	PmergeMe::Swap_blocks(std::vector<int>::iterator first, std::vector<int>::i
 		*second = tmp;
 		first--;
 		second--;
-	}
-}
-
-void	PmergeMe::Update_pairs(std::vector<std::pair<int, int> > & pairs, uint insertion_index)
-{
-	for (int i = 0; pairs[i]; i++)
-	{
-		if (pairs[i].first >= insertion_index)
-			pairs[i].first += 1;
 	}
 }
 
