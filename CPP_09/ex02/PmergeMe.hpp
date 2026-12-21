@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:02 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/20 00:29:38 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:02:45 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ class PmergeMe
 
 		std::pair<bool, int>		uneven_value;
 		std::vector<long long>		jacobsthalSuite;
+		int							curr_jacob_i;
 
 		static std::string	_IntMax;
 

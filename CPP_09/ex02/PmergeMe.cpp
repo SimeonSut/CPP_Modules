@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/20 01:34:47 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/21 03:46:11 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static void Test_Fill(const std::vector<int> & v, const std::vector<int> & main,
 PmergeMe::PmergeMe() : comparisons(0)
 {}
 
-PmergeMe::PmergeMe( char **argv ) : comparisons(0)
+PmergeMe::PmergeMe( char **argv ) : comparisons(0), curr_jacob_i(0)
 {
 	int i = 1;
 
@@ -36,6 +36,7 @@ PmergeMe::PmergeMe( char **argv ) : comparisons(0)
 		_d.push_back(value);
 	}
 
+	jacobsthal(10);
 	_v.reserve(i - 1);
 }
 
@@ -113,8 +114,48 @@ void	PmergeMe::Insertion_part(uint block_len)
 	std::vector<int> main;
 	std::vector<int> pend;
 	std::vector<int> non_part;
+	std::vector<std::pair<int, int> > pairs;
 
 	Fill_main_and_pend(main, pend, non_part, block_len);
+	for (pair_index = 2; pair_index < main.size(); pair_index++)
+	{
+		std::pair<int, int>	ax_bx = {pair_index, pair_index - 2};
+		pairs.push_back(ax_bx);
+	}
+	for (int i = 0, start = 0; pend.size() > 0)
+	{
+		start = get_insertion_start();
+		Binary_insertion(main, pend);
+	}
+}
+
+void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<int> & pairs, uint block_len)
+{
+	int	insert = get_insertion_start(main);
+	int current;
+
+	if (insert > pend.size())
+		insert = pend.size();
+	insert--;
+	current = pairs[insert].first;//takes the orresponding ax to bxi / 2;
+	for (int shift = current / 2; shift >= 1; shift /= 2)
+	{
+		if (main[current] >= pend[insert])
+			current -= shift;
+		else
+			current += shift;
+	}
+	main.insert(main.begin() + current);
+}
+
+int		PmergeMe::get_insertion_start(std::vector<int> & main)//gets the index from which to start insertion backwards
+{
+	int current_len = main.size();
+	int	i = 0;
+
+	while (current_len > jacobsthalSuite[i])
+		i++;
+	return (jacobsthalSuite[i] - current_len);
 }
 
 void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pend, std::vector<int> & non_part, uint block_len)
@@ -149,6 +190,29 @@ void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pe
 	Test_Fill(_v, main, pend, non_part, block_len);
 }
 
+long long	PmergeMe::jacobsthal(uint N)
+{
+	if (N < jacobsthalSuite.size())
+		return jacobsthalSuite[N];
+
+	for (uint i = jacobsthalSuite.size(); i < N; i++)
+		jacobsthal(i);
+
+	switch(N)
+	{
+		case 0:
+			jacobsthalSuite.push_back(N);
+			break;
+		case 1:
+			jacobsthalSuite.push_back(N);
+			break;
+		default:
+			jacobsthalSuite.push_back((jacobsthalSuite[N - 1] + 2 * jacobsthalSuite[N - 2]));
+			break;
+	}
+	return jacobsthalSuite[N];
+}
+
 bool	PmergeMe::isValid(char *str)
 {
 	for (int i = 0; str[i]; i++)
@@ -176,30 +240,16 @@ void	PmergeMe::Swap_blocks(std::vector<int>::iterator first, std::vector<int>::i
 	}
 }
 
-
-long long	PmergeMe::jacobsthal(uint N)
+void	PmergeMe::Update_pairs(std::vector<std::pair<int, int> > & pairs, uint insertion_index)
 {
-	if (N < jacobsthalSuite.size())
-		return jacobsthalSuite[N];
-
-	for (uint i = jacobsthalSuite.size(); i < N; i++)
-		jacobsthal(i);
-
-	switch(N)
+	for (int i = 0; pairs[i]; i++)
 	{
-		case 0:
-			jacobsthalSuite.push_back(N);
-			break;
-		case 1:
-			jacobsthalSuite.push_back(N);
-			break;
-		default:
-			jacobsthalSuite.push_back((jacobsthalSuite[N - 1] + 2 * jacobsthalSuite[N - 2]));
-			break;
+		if (pairs[i].first >= insertion_index)
+			pairs[i].first += 1;
 	}
-	return jacobsthalSuite[N];
 }
 
+/*
 int	PmergeMe::comparison_limit(int N)
 {
 	int result = 0;
@@ -217,7 +267,7 @@ int PmergeMe::worst_case_count(int N)
 	return static_cast<int>(floor(log2(N)) + 1);
 }
 
-/*
+
 ** --------------------------------- ACCESSOR ---------------------------------
 */
 
