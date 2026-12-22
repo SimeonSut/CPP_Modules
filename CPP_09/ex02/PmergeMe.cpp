@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/21 22:11:29 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/22 13:44:15 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,7 +124,7 @@ void	PmergeMe::Merge_part(uint block_len)
 		print_result(_v);
 	}
 	std::cout << "RECURSION" << std::endl;
-	Merge_part(block_len * 2);	
+	Merge_part(block_len * 2);
 	Insertion_part(block_len);
 }
 
@@ -154,30 +154,28 @@ void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend
 	int main_i = pairs[pend_i].first;
 	int	shift = main_i / block_len;
 
-	std::cout << pend_i << std::endl;
-	std::cout << main_i << std::endl;
+	std::cout << "block_len is " << block_len << std::endl;
+	std::cout << "main_i starts at " << main_i << " and pend_i starts at " << pend_i << std::endl;
 	while (shift > 0)
 	{
 		if (main[main_i] > pend[pend_i])
 		{
-			std::cout << "2" << std::endl;
+			std::cout << "main_i is " << main_i << " and pend_i is " << pend_i << std::endl;
 			main_i -= shift;//move back one half
-			std::cout << "2" << std::endl;
 		}
 		else if (main[main_i] < pend[pend_i])
 		{
-			std::cout << "3" << std::endl;
+			std::cout << "main_i is " << main_i << " and pend_i is " << pend_i << std::endl;
 			main_i += shift;//move forward one half
-			std::cout << "3" << std::endl;
 		}
 		else
 		{
-			std::cout << "4" << std::endl;
+			std::cout << "main_i is " << main_i << " and pend_i is " << pend_i << std::endl;
 			break;
-			std::cout << "4" << std::endl;
 		}
 		shift /= 2;
 	}
+	std::cout << "main_i insert index is " << main_i << " and pend_i insert index is " << pend_i << "\n\n" << std::endl;
 	main.insert(main.begin() + main_i, pend.begin() + pend_i - block_len, pend.begin() + pend_i);//insert right behind
 	print_main_pend(main, pend);
 }
