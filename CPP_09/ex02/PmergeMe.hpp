@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:02 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/21 19:26:28 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/22 20:15:45 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,10 @@ class PmergeMe
 		void			Swap_blocks(std::vector<int>::iterator first, std::vector<int>::iterator second, uint block_len);
 		void			Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pend, std::vector<int> & non_part, uint block_len);
 		void			Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<std::pair<int, int> > & pairs, uint block_len);
+		void			update_pairs(std::vector<int> & main, uint insert_index, uint block_len);
 
 		long long		jacobsthal(uint N);
+		int				start_by_jacobsthal(uint N);
 
 		//int						elements_to_sort;
 

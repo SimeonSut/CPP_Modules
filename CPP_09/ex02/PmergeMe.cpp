@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/22 13:44:15 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/22 21:58:31 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,47 +137,14 @@ void	PmergeMe::Insertion_part(uint block_len)
 
 	std::cout << "CREATION OF MAIN AND PEND" << std::endl;
 	Fill_main_and_pend(main, pend, non_part, block_len);
-	for (uint pair_index = 2; pair_index < main.size(); pair_index++)
+	for (uint ax = 3 * block_len - 1, bx = block_len - 1; ax < main.size(); ax += block_len, bx += block_len)
 	{
-		std::pair<int, int>	ax_bx(pair_index, pair_index - 2);
+		std::pair<int, int>	ax_bx(ax, bx);//The I index of pairs is the same as the I index of pend and gives the corresponding index of main
 		pairs.push_back(ax_bx);
 	}
-	std::cout << "BINARY INSERTION" << std::endl;
+	std::cout << "\n\nBINARY INSERTION\n\n" << std::endl;
 	if (pend.empty() == false)
 		Binary_insertion(main, pend, pairs, block_len);// DONT FORGET TO UPDATE PAIRS
-}
-
-void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<std::pair<int, int> > & pairs, uint block_len)
-{
-	int	currjacob = 3;
-	int	pend_i = jacobsthal(currjacob) - 2;//targets B3 at the beginning
-	int main_i = pairs[pend_i].first;
-	int	shift = main_i / block_len;
-
-	std::cout << "block_len is " << block_len << std::endl;
-	std::cout << "main_i starts at " << main_i << " and pend_i starts at " << pend_i << std::endl;
-	while (shift > 0)
-	{
-		if (main[main_i] > pend[pend_i])
-		{
-			std::cout << "main_i is " << main_i << " and pend_i is " << pend_i << std::endl;
-			main_i -= shift;//move back one half
-		}
-		else if (main[main_i] < pend[pend_i])
-		{
-			std::cout << "main_i is " << main_i << " and pend_i is " << pend_i << std::endl;
-			main_i += shift;//move forward one half
-		}
-		else
-		{
-			std::cout << "main_i is " << main_i << " and pend_i is " << pend_i << std::endl;
-			break;
-		}
-		shift /= 2;
-	}
-	std::cout << "main_i insert index is " << main_i << " and pend_i insert index is " << pend_i << "\n\n" << std::endl;
-	main.insert(main.begin() + main_i, pend.begin() + pend_i - block_len, pend.begin() + pend_i);//insert right behind
-	print_main_pend(main, pend);
 }
 
 void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pend, std::vector<int> & non_part, uint block_len)
@@ -189,14 +156,14 @@ void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pe
 		main.push_back(*current);
 		current++;
 	}
-	while (_v.end() - current >= block_len)
+	while (_v.end() - current >= block_len)// Pushes all complete blocks either in main or pend, stopping before the unused part
 	{
 		for (uint i = 0; i < block_len; i++)// Push Bx into pend
 		{
 			pend.push_back(*current);
 			current++;
 		}
-		if (_v.end() - current < block_len)
+		if (_v.end() - current < block_len)// Safeguard for the edge case where current passes the end of _v mid-loop
 			break;
 		for (uint i = 0; i < block_len; i++)// Push Ax into main
 		{
@@ -204,12 +171,37 @@ void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pe
 			current++;
 		}
 	}
-	while (current != _v.end())// Push the unsued part into non_part
+	while (current != _v.end())// Push the unusued part into non_part
 	{
 		non_part.push_back(*current);
 		current++;
 	}
 	Test_Fill(_v, main, pend, non_part, block_len);
+}
+
+void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<std::pair<int, int> > & pairs, uint block_len)
+{
+	int	n = 1;
+	int pend_i = start_by_jacobsthal(n) * block_len - 1;
+	int main_i = (((pairs[n].first + 1) / block_len) / 2) * block_len - 1;
+	int shift = (((main_i) / block_len) / 2) * block_len - 1;
+
+	while (shift >= block_len)
+	{
+		if (main[main_i] > pend[pend_i] && main[main_i - shift])
+			main_i -= shift;
+		else if (main[main_i] < pend[pend_i] && main[main_i + shift])
+			main_i += shift;
+		else
+			break;
+		shift = (((shift + 1) / block_len) / 2) * block_len - 1;
+	}
+}
+
+int	PmergeMe::start_by_jacobsthal(uint N)
+{
+	int num = N + 2;//Since we only use the 4th number of the Jacobsthal suite as first and index start at 0, 3 is additioned
+	return static_cast<int>(jacobsthal(num) - jacobsthal(num - 1));
 }
 
 long long	PmergeMe::jacobsthal(uint N)
@@ -262,25 +254,10 @@ void	PmergeMe::Swap_blocks(std::vector<int>::iterator first, std::vector<int>::i
 	}
 }
 
+void	PmergeMe::update_pairs(std::vector<int> & main, uint insert_index, uint block_len)
+{}
+
 /*
-int	PmergeMe::comparison_limit(int N)
-{
-	int result = 0;
-
-	for (int k = 1; k <= N; k++)
-	{
-		double value = (0.75) * k;
-		result += static_cast<int>(ceil(log2(value)));
-	}
-	return result;
-}
-
-int PmergeMe::worst_case_count(int N)
-{
-	return static_cast<int>(floor(log2(N)) + 1);
-}
-
-
 ** --------------------------------- ACCESSOR ---------------------------------
 */
 
