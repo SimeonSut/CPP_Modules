@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/22 21:58:31 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/23 21:50:54 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,14 +137,28 @@ void	PmergeMe::Insertion_part(uint block_len)
 
 	std::cout << "CREATION OF MAIN AND PEND" << std::endl;
 	Fill_main_and_pend(main, pend, non_part, block_len);
-	for (uint ax = 3 * block_len - 1, bx = block_len - 1; ax < main.size(); ax += block_len, bx += block_len)
+	for (uint ax = 3 * block_len - 1, bx = block_len - 1; bx < pend.size(); ax += block_len, bx += block_len)
 	{
+		if (ax >= main.size())
+			ax = main.size() - 1;
 		std::pair<int, int>	ax_bx(ax, bx);//The I index of pairs is the same as the I index of pend and gives the corresponding index of main
 		pairs.push_back(ax_bx);
 	}
-	std::cout << "\n\nBINARY INSERTION\n\n" << std::endl;
-	if (pend.empty() == false)
-		Binary_insertion(main, pend, pairs, block_len);// DONT FORGET TO UPDATE PAIRS
+	for (int N = 3, start = 1; pend.empty() == false ; start--)
+	{
+		if (start < 0)
+			start = start_by_jacobsthal(++N);
+		if (static_cast<uint>(start) >= pend.size())
+			start = pend.size() - 1;
+		std::cout << "\nBINARY INSERTION at block_len " << block_len << " with start at " << start << std::endl;
+		Binary_insertion(main, pend, pairs, block_len, start);
+		print_main_pend(main, pend);
+	}
+	_v.clear();
+	_v.insert(_v.end(), main.begin(), main.end());
+	_v.insert(_v.end(), non_part.begin(), non_part.end());
+	std::cout << "\nRESULT -> main and pend at the exit of the recursion are : \n";
+	print_main_pend(main, pend);
 }
 
 void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pend, std::vector<int> & non_part, uint block_len)
@@ -179,29 +193,40 @@ void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pe
 	Test_Fill(_v, main, pend, non_part, block_len);
 }
 
-void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<std::pair<int, int> > & pairs, uint block_len)
+void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<std::pair<int, int> > & pairs, uint block_len, uint N)
 {
-	int	n = 1;
-	int pend_i = start_by_jacobsthal(n) * block_len - 1;
-	int main_i = (((pairs[n].first + 1) / block_len) / 2) * block_len - 1;
-	int shift = (((main_i) / block_len) / 2) * block_len - 1;
+	int high = (pairs[N].first + 1) / block_len;//sets the start at half the blocks smaller or equal to the pending block we are inserting
+	int low = 0;
+	uint mid;
+	uint pend_i = pairs[N].second;
 
-	while (shift >= block_len)
+	while (low <= high)
 	{
-		if (main[main_i] > pend[pend_i] && main[main_i - shift])
-			main_i -= shift;
-		else if (main[main_i] < pend[pend_i] && main[main_i + shift])
-			main_i += shift;
+		mid = 0;
+		for (int i = 0; i <= (low + high) / 2; i++)
+			mid += block_len;
+		if (pend[pend_i] > main[mid - 1])
+			low = (mid / block_len - 1) + 1;
 		else
-			break;
-		shift = (((shift + 1) / block_len) / 2) * block_len - 1;
+			high = (mid / block_len - 1) - 1;
+	}
+	mid -= block_len;
+	for (uint i = 0; i < block_len; i++)
+	{
+		main.insert(main.begin() + mid, pend[pend_i]);
+		pend.erase(pend.begin() + pend_i);
+		pend_i--;
+	}
+	while (++N < pairs.size())
+	{
+		pairs[N].first += block_len;
+		pairs[N].second -= block_len;
 	}
 }
 
-int	PmergeMe::start_by_jacobsthal(uint N)
+int	PmergeMe::start_by_jacobsthal(int N)
 {
-	int num = N + 2;//Since we only use the 4th number of the Jacobsthal suite as first and index start at 0, 3 is additioned
-	return static_cast<int>(jacobsthal(num) - jacobsthal(num - 1));
+	return static_cast<int>(jacobsthal(N) - jacobsthal(N - 1) - 1);//current jacobsthal - previous jacobsthal
 }
 
 long long	PmergeMe::jacobsthal(uint N)
@@ -253,9 +278,6 @@ void	PmergeMe::Swap_blocks(std::vector<int>::iterator first, std::vector<int>::i
 		second--;
 	}
 }
-
-void	PmergeMe::update_pairs(std::vector<int> & main, uint insert_index, uint block_len)
-{}
 
 /*
 ** --------------------------------- ACCESSOR ---------------------------------
