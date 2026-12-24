@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/23 21:50:54 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/24 18:28:29 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,14 +144,19 @@ void	PmergeMe::Insertion_part(uint block_len)
 		std::pair<int, int>	ax_bx(ax, bx);//The I index of pairs is the same as the I index of pend and gives the corresponding index of main
 		pairs.push_back(ax_bx);
 	}
-	for (int N = 3, start = 1; pend.empty() == false ; start--)
+	for (int N = 3, start = start_by_jacobsthal(N); pend.empty() == false ; start--)
 	{
 		if (start < 0)
 			start = start_by_jacobsthal(++N);
 		if (static_cast<uint>(start) >= pend.size())
 			start = pend.size() - 1;
+		if (static_cast<uint>(start) > pairs.size())
+			start = pairs.size() - 1;
 		std::cout << "\nBINARY INSERTION at block_len " << block_len << " with start at " << start << std::endl;
+		std::cout << "Before :" << std::endl;
+		print_main_pend(main, pend);
 		Binary_insertion(main, pend, pairs, block_len, start);
+		std::cout << "After :" << std::endl;
 		print_main_pend(main, pend);
 	}
 	_v.clear();
@@ -195,6 +200,10 @@ void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pe
 
 void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<std::pair<int, int> > & pairs, uint block_len, uint N)
 {
+	if (pairs[N].second < 0)
+		return;
+	if (pairs[N].first > static_cast<int>(main.size() - 1))
+		pairs[N].first = static_cast<int>(main.size() - 1);
 	int high = (pairs[N].first + 1) / block_len;//sets the start at half the blocks smaller or equal to the pending block we are inserting
 	int low = 0;
 	uint mid;
@@ -217,7 +226,7 @@ void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend
 		pend.erase(pend.begin() + pend_i);
 		pend_i--;
 	}
-	while (++N < pairs.size())
+	while (++N < pairs.size() - 1)
 	{
 		pairs[N].first += block_len;
 		pairs[N].second -= block_len;
