@@ -6,7 +6,7 @@
 /*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/24 18:28:29 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/26 00:03:30 by ssutarmi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,13 +94,13 @@ std::ostream &			operator<<( std::ostream & o, PmergeMe const & i )
 
 void	PmergeMe::Merge_Insertion_Sorting()
 {
-	if (_v.size() % 2 > 0)
+	/*if (_v.size() % 2 > 0)
 	{
 		uneven_value.first = true;
 		uneven_value.second = _v.back();
 		_v.pop_back();
 		_d.pop_back();
-	}
+	}*/
 	print_result(_v);
 	std::cout << "MERGE SORT BEGIN" << std::endl;
 	Merge_part(1);
@@ -148,9 +148,7 @@ void	PmergeMe::Insertion_part(uint block_len)
 	{
 		if (start < 0)
 			start = start_by_jacobsthal(++N);
-		if (static_cast<uint>(start) >= pend.size())
-			start = pend.size() - 1;
-		if (static_cast<uint>(start) > pairs.size())
+		if (static_cast<uint>(start) >= pairs.size())
 			start = pairs.size() - 1;
 		std::cout << "\nBINARY INSERTION at block_len " << block_len << " with start at " << start << std::endl;
 		std::cout << "Before :" << std::endl;
@@ -200,31 +198,25 @@ void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pe
 
 void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<std::pair<int, int> > & pairs, uint block_len, uint N)
 {
-	if (pairs[N].second < 0)
-		return;
-	if (pairs[N].first > static_cast<int>(main.size() - 1))
-		pairs[N].first = static_cast<int>(main.size() - 1);
-	int high = (pairs[N].first + 1) / block_len;//sets the start at half the blocks smaller or equal to the pending block we are inserting
+	int high = block_len == 1 ? pairs[N].first + 1 : (pairs[N].first + 1) / block_len;
 	int low = 0;
-	uint mid;
-	uint pend_i = pairs[N].second;
+	uint mid = 0;
+	uint key = pairs[N].second;
 
-	while (low <= high)
+	while (mid >= 0 && low < high)
 	{
-		mid = 0;
-		for (int i = 0; i <= (low + high) / 2; i++)
-			mid += block_len;
-		if (pend[pend_i] > main[mid - 1])
-			low = (mid / block_len - 1) + 1;
+		mid = block_len == 1 ? (high + low ) / 2 : (high + low) / 2 * block_len - 1;
+
+		if (main[mid] > pend[key])
+			high = mid;
 		else
-			high = (mid / block_len - 1) - 1;
+			low = mid + block_len;
 	}
-	mid -= block_len;
 	for (uint i = 0; i < block_len; i++)
 	{
-		main.insert(main.begin() + mid, pend[pend_i]);
-		pend.erase(pend.begin() + pend_i);
-		pend_i--;
+		main.insert(main.begin() + low, pend[key]);
+		pend.erase(pend.begin() + key);
+		key--;
 	}
 	while (++N < pairs.size() - 1)
 	{
