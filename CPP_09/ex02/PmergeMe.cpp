@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/26 01:20:01 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/26 01:35:34 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -212,13 +212,15 @@ void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend
 		else
 			low = mid + block_len;
 	}
+	if (block_len > 1)
+		low--;
 	for (uint i = 0; i < block_len; i++)
 	{
 		main.insert(main.begin() + low, pend[key]);
 		pend.erase(pend.begin() + key);
 		key--;
 	}
-	while (++N < pairs.size() - 1)
+	while (++N < pairs.size())
 	{
 		pairs[N].first += block_len;
 		pairs[N].second -= block_len;
