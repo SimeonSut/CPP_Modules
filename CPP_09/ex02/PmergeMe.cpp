@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PmergeMe.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ssutarmi <ssutarmi@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/26 00:03:30 by ssutarmi         ###   ########.fr       */
+/*   Updated: 2026/12/26 01:20:01 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -200,10 +200,10 @@ void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend
 {
 	int high = block_len == 1 ? pairs[N].first + 1 : (pairs[N].first + 1) / block_len;
 	int low = 0;
-	uint mid = 0;
+	int mid = 0;
 	uint key = pairs[N].second;
 
-	while (mid >= 0 && low < high)
+	while (low < high)
 	{
 		mid = block_len == 1 ? (high + low ) / 2 : (high + low) / 2 * block_len - 1;
 
