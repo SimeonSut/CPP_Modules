@@ -6,36 +6,13 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/27 03:03:01 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/27 03:13:03 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PmergeMe.hpp"
 
-static void	print_vec(const std::string & name, const std::vector<int> & v)
-{
-	std::cout << name << " [" << v.size() << "]: ";
-	for (std::vector<int>::size_type i = 0; i < v.size(); ++i)
-	{
-		std::cout << v[i];
-		if (i + 1 < v.size())
-			std::cout << " ";
-	}
-	std::cout << std::endl;
-}
-
-static void	print_main_pend(const std::vector<int> & main, const std::vector<int> & pend)
-{
-	print_vec("main", main);
-	print_vec("pend", pend);
-	std::cout << "----" << std::endl;
-}
-
 std::string	PmergeMe::_IntMax = "2147483647";
-static void	print_result(std::vector<int> & _v);
-
-static void print(const char *name, const std::vector<int> & v);
-static void Test_Fill(const std::vector<int> & v, const std::vector<int> & main, const std::vector<int> & pend, const std::vector<int> & non_part, uint block_len);
 
 /*
 ** ------------------------------- CONSTRUCTOR --------------------------------
@@ -71,22 +48,7 @@ PmergeMe::~PmergeMe()
 
 /*
 ** --------------------------------- OVERLOAD ---------------------------------
-
-
-PmergeMe &				PmergeMe::operator=( PmergeMe const & src )
-{
-	//if ( this != &src )
-	//{
-		//this->_value = src.getValue();
-	//}
-	return *this;
-}
-
-std::ostream &			operator<<( std::ostream & o, PmergeMe const & i )
-{
-	//o << "Value = " << i.getValue();
-	return o;
-}*/
+*/
 
 /*
 ** --------------------------------- METHODS ----------------------------------
@@ -135,7 +97,6 @@ void	PmergeMe::Insertion_part(uint block_len)
 	std::vector<int> non_part;
 	std::vector<std::pair<int, int> > pairs;
 
-	std::cout << "CREATION OF MAIN AND PEND" << std::endl;
 	Fill_main_and_pend(main, pend, non_part, block_len);
 	for (uint ax = 3 * block_len - 1, bx = block_len - 1; bx < pend.size(); ax += block_len, bx += block_len)
 	{
@@ -144,25 +105,17 @@ void	PmergeMe::Insertion_part(uint block_len)
 		std::pair<int, int>	ax_bx(ax, bx);//The I index of pairs is the same as the I index of pend and gives the corresponding index of main
 		pairs.push_back(ax_bx);
 	}
-	
 	for (int N = 3, start = start_by_jacobsthal(N); pend.empty() == false ; start--)
 	{
 		if (start < 0)
 			start = start_by_jacobsthal(++N);
 		if (static_cast<uint>(start) >= pairs.size())
 			start = pairs.size() - 1;
-		std::cout << "\nBINARY INSERTION at block_len " << block_len << " with start at " << start << std::endl;
-		std::cout << "Before :" << std::endl;
-		print_main_pend(main, pend);
 		Binary_insertion(main, pend, pairs, block_len, start);
-		std::cout << "After :" << std::endl;
-		print_main_pend(main, pend);
 	}
 	_v.clear();
 	_v.insert(_v.end(), main.begin(), main.end());
 	_v.insert(_v.end(), non_part.begin(), non_part.end());
-	std::cout << "\nRESULT -> main and pend at the exit of the recursion are : \n";
-	print_main_pend(main, pend);
 }
 
 void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pend, std::vector<int> & non_part, uint block_len)
@@ -300,34 +253,3 @@ std::deque<int> const &	PmergeMe::get_d() const
 }
 
 /* ************************************************************************** */
-
-static void	print_result(std::vector<int> & _v)
-{
-	for (uint i = 0; i + 1 < _v.size(); i++)
-	{
-		std::cout << "[" << _v[i] << " ";
-		i++;
-		std::cout << _v[i] << "]" << " ";
-	}
-	std::cout << std::endl;
-}
-
-//---------------------------------
-
-static void print(const char *name, const std::vector<int> & v)
-{
-    std::cout << name << ": ";
-    for (size_t i = 0; i < v.size(); i++)
-        std::cout << v[i] << " ";
-    std::cout << std::endl;
-}
-
-static void Test_Fill(const std::vector<int> & v, const std::vector<int> & main,
-                      const std::vector<int> & pend, const std::vector<int> & non_part, uint block_len)
-{
-    std::cout << "--- block_len = " << block_len << " ---" << std::endl;
-    print("_v      ", v);
-    print("main    ", main);
-    print("pend    ", pend);
-    print("non_part", non_part);
-}
