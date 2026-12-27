@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/27 02:09:49 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/27 03:03:01 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -199,35 +199,35 @@ void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pe
 
 void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<std::pair<int, int> > & pairs, uint block_len, uint N)
 {
-	int high = block_len == 1 ? pairs[N].first : pairs[N].first / block_len;
+	int high = pairs[N].first / block_len;
 	int low = 0;
 	int mid = 0;
 	uint key = pairs[N].second;
 
 	while (low < high)
 	{
-		mid = block_len == 1 ? (high + low ) / 2 : (high + low) / 2 * block_len - 1;
+		mid = (low + high) / 2;
 
-		if (main[mid] > pend[key])
+		if (main[((mid + 1) * block_len - 1)] > pend[key])
 			high = mid;
 		else
-			low = block_len == 1 ? mid + 1 : mid + block_len - 1;
+			low = mid + 1;
 	}
-	if (block_len > 1)
-		low--;
+	low *= block_len;
 	for (uint i = 0; i < block_len; i++)
 	{
 		main.insert(main.begin() + low, pend[key]);
 		pend.erase(pend.begin() + key);
 		key--;
 	}
-	while (++N < pairs.size())
+	for (uint i = 0; i < pairs.size(); i++)
 	{
-		pairs[N].first += block_len;
-		pairs[N].second -= block_len;
-		if (pairs[N].second < 0)
-			pairs[N].second = 0;
+		if (pairs[i].first >= low)
+			pairs[i].first += block_len;
+		if (i > N)
+			pairs[i].second -= block_len;
 	}
+	pairs.erase(pairs.begin() + N);
 }
 
 int	PmergeMe::start_by_jacobsthal(int N)
