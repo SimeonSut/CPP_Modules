@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/27 03:13:03 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/27 03:15:45 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,16 +56,9 @@ PmergeMe::~PmergeMe()
 
 void	PmergeMe::Merge_Insertion_Sorting()
 {
-	/*if (_v.size() % 2 > 0)
-	{
-		uneven_value.first = true;
-		uneven_value.second = _v.back();
-		_v.pop_back();
-		_d.pop_back();
-	}*/
-	print_result(_v);
-	std::cout << "MERGE SORT BEGIN" << std::endl;
-	Merge_part(1);
+	int initial_block_len = 1;
+
+	Merge_part(initial_block_len);
 }
 
 void	PmergeMe::Merge_part(uint block_len)
