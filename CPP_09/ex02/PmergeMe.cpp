@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:11:00 by ssutarmi          #+#    #+#             */
-/*   Updated: 2026/12/26 01:35:34 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/27 02:09:49 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,10 +140,11 @@ void	PmergeMe::Insertion_part(uint block_len)
 	for (uint ax = 3 * block_len - 1, bx = block_len - 1; bx < pend.size(); ax += block_len, bx += block_len)
 	{
 		if (ax >= main.size())
-			ax = main.size() - 1;
+			ax = main.size();
 		std::pair<int, int>	ax_bx(ax, bx);//The I index of pairs is the same as the I index of pend and gives the corresponding index of main
 		pairs.push_back(ax_bx);
 	}
+	
 	for (int N = 3, start = start_by_jacobsthal(N); pend.empty() == false ; start--)
 	{
 		if (start < 0)
@@ -198,7 +199,7 @@ void	PmergeMe::Fill_main_and_pend(std::vector<int> & main, std::vector<int> & pe
 
 void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend, std::vector<std::pair<int, int> > & pairs, uint block_len, uint N)
 {
-	int high = block_len == 1 ? pairs[N].first + 1 : (pairs[N].first + 1) / block_len;
+	int high = block_len == 1 ? pairs[N].first : pairs[N].first / block_len;
 	int low = 0;
 	int mid = 0;
 	uint key = pairs[N].second;
@@ -210,7 +211,7 @@ void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend
 		if (main[mid] > pend[key])
 			high = mid;
 		else
-			low = mid + block_len;
+			low = block_len == 1 ? mid + 1 : mid + block_len - 1;
 	}
 	if (block_len > 1)
 		low--;
@@ -224,6 +225,8 @@ void	PmergeMe::Binary_insertion(std::vector<int> & main, std::vector<int> & pend
 	{
 		pairs[N].first += block_len;
 		pairs[N].second -= block_len;
+		if (pairs[N].second < 0)
+			pairs[N].second = 0;
 	}
 }
 
