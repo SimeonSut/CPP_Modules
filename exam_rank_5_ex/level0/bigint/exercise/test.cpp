@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.cpp                                           :+:      :+:    :+:   */
+/*   test.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fatkeski <fatkeski@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sutar <sutar@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 14:27:41 by fatkeski          #+#    #+#             */
-/*   Updated: 2025/07/26 18:22:04 by fatkeski         ###   ########.fr       */
+/*   Updated: 2027/01/01 21:24:36 by sutar            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@ int main(void)
 	std::cout << "a = " << a << std::endl;
 	std::cout << "b = " << b << std::endl;
 	std::cout << "c = " << c << std::endl;
-	std::cout << "d = " << d << std::endl;
+	std::cout << "d = " << 
+	d << std::endl;
 	std::cout << "e = " << e << std::endl;
 
 	std::cout << "a + b = " << a + b << std::endl;
